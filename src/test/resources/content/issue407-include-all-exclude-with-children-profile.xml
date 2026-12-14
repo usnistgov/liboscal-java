@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="2e8f5a19-7c64-4d3b-9a2e-5b1d8c6f0a74">
+    <metadata>
+        <title>Issue 407 Profile</title>
+        <last-modified>2026-12-07T00:00:00Z</last-modified>
+        <version>1.0.0</version>
+        <oscal-version>1.2.2</oscal-version>
+    </metadata>
+    <import href="issue407-catalog.xml">
+        <include-all/>
+        <exclude-controls with-child-controls="yes">
+            <with-id>c2</with-id>
+        </exclude-controls>
+    </import>
+</profile>

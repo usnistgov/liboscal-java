@@ -90,16 +90,26 @@ public class ControlSelectionState implements IControlSelectionState {
         Control parentControl = parentValue instanceof Control ? (Control) parentValue : null;
 
         boolean defaultMatch = false;
+        boolean parentExcludedWithChildren = false;
         if (parentControl != null) {
           SelectionState parentSelectionState = getSelectionState(parentItem);
           defaultMatch = parentSelectionState.isSelected() && parentSelectionState.isWithChildren();
+          parentExcludedWithChildren = parentSelectionState.isExcludedWithChildren();
         }
 
-        Pair<Boolean, Boolean> matchResult = getFilter().match(control, defaultMatch);
-        boolean selected = matchResult.getLeft();
-        boolean withChildren = matchResult.getRight();
+        if (parentExcludedWithChildren) {
+          // a parent was excluded with its child controls, which excludes this control too
+          retval = new SelectionState(false, false, true);
+        } else {
+          Pair<Boolean, Boolean> matchResult = getFilter().match(control, defaultMatch);
+          boolean selected = matchResult.getLeft();
+          boolean withChildren = matchResult.getRight();
 
-        retval = new SelectionState(selected, withChildren);
+          Pair<Boolean, Boolean> exclusionResult = getFilter().getExclusionFilter().apply(control);
+          boolean excludedWithChildren = exclusionResult.getLeft() && exclusionResult.getRight();
+
+          retval = new SelectionState(selected, withChildren, excludedWithChildren);
+        }
 
       } else if (itemValue instanceof CatalogGroup) {
         // get control selection status
@@ -109,7 +119,7 @@ public class ControlSelectionState implements IControlSelectionState {
             })
             .reduce(false, (first, second) -> first || second);
 
-        retval = new SelectionState(selected, false);
+        retval = new SelectionState(selected, false, false);
       } else {
         throw new IllegalStateException(
             String.format("Selection not supported for type '%s' at path '%s'",
@@ -124,10 +134,12 @@ public class ControlSelectionState implements IControlSelectionState {
   private static final class SelectionState {
     private final boolean selected;
     private final boolean withChildren;
+    private final boolean excludedWithChildren;
 
-    private SelectionState(boolean selected, boolean withChildren) {
+    private SelectionState(boolean selected, boolean withChildren, boolean excludedWithChildren) {
       this.selected = selected;
       this.withChildren = withChildren;
+      this.excludedWithChildren = excludedWithChildren;
     }
 
     public boolean isSelected() {
@@ -136,6 +148,10 @@ public class ControlSelectionState implements IControlSelectionState {
 
     public boolean isWithChildren() {
       return selected && withChildren;
+    }
+
+    public boolean isExcludedWithChildren() {
+      return excludedWithChildren;
     }
   }
 }

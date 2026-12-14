@@ -55,6 +55,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.xmlunit.assertj3.XmlAssert;
 
 import java.io.File;
@@ -67,6 +68,9 @@ import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.ZoneOffset;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -303,5 +307,42 @@ class ProfileResolutionTests {
 
     assertEquals(1, countA, "Control a1 should appear only once in resolved profile");
     assertEquals(1, countB, "Control b1 should appear only once in resolved profile");
+  }
+
+  // Test for https://github.com/usnistgov/liboscal-java/issues/407
+  // Excluded controls must be removed even when they are selected through a parent
+  // included with its child controls, and an exclusion with child controls must also
+  // remove the descendants of the excluded control.
+  @ParameterizedTest
+  @CsvSource({
+      "issue407-exclude-child-profile.xml, c1 c1.b, c1.a",
+      "issue407-exclude-child-matching-profile.xml, c1 c1.a, c1.b",
+      "issue407-exclude-with-children-profile.xml, c2, c2.a c2.a-1",
+      "issue407-include-all-exclude-with-children-profile.xml, c1 c1.a c1.b c3, c2 c2.a c2.a-1"
+  })
+  void testExcludeNestedControlsIssue407(String profileName, String included, String excluded)
+      throws IOException, ProfileResolutionException {
+    Path profilePath = Paths.get(JUNIT_TEST_PATH, "content", profileName);
+    assert profilePath != null;
+
+    Catalog resolvedCatalog = resolveProfile(profilePath);
+    assertNotNull(resolvedCatalog);
+
+    ISerializer<Catalog> serializer = OscalBindingContext.instance().newSerializer(Format.XML, Catalog.class);
+    String catalogXml;
+    try (StringWriter writer = new StringWriter()) {
+      serializer.serialize(resolvedCatalog, writer);
+      catalogXml = writer.toString();
+    }
+
+    Set<String> controlIds = new HashSet<>();
+    Matcher matcher = Pattern.compile("<control[^>]*\\sid=\"([^\"]+)\"").matcher(catalogXml);
+    while (matcher.find()) {
+      controlIds.add(matcher.group(1));
+    }
+
+    Assertions.assertThat(controlIds)
+        .containsAll(Arrays.asList(included.split(" ")))
+        .doesNotContainAnyElementsOf(Arrays.asList(excluded.split(" ")));
   }
 }
