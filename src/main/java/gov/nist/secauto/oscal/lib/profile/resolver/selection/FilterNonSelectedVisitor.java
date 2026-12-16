@@ -56,6 +56,13 @@ import java.util.stream.Collectors;
 import edu.umd.cs.findbugs.annotations.NonNull;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 
+/**
+ * Walks through a catalog and removes all non-selected items.
+ * 
+ * Before making any edits, the visitor first walks through the catalog and takes note of
+ * which items need to be removed, which controls need to be promoted, etc. It then performs
+ * these changes all together.
+ */
 public class FilterNonSelectedVisitor
     extends AbstractCatalogEntityVisitor<FilterNonSelectedVisitor.Context, DefaultResult> {
   private static final Logger LOGGER = LogManager.getLogger(FilterNonSelectedVisitor.class);

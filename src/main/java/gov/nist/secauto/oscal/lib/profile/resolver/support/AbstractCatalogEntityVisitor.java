@@ -91,6 +91,9 @@ public abstract class AbstractCatalogEntityVisitor<T, R>
     return itemTypesToVisit.contains(type);
   }
 
+  /**
+   * Visit the child groups and controls (in that order) of a catalog, followed by its metadata and back-matter.
+   */
   @Override
   public R visitCatalog(IDocumentNodeItem catalogDocument, T state) {
     R result = super.visitCatalog(catalogDocument, state);

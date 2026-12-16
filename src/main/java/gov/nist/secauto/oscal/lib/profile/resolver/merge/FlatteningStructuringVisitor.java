@@ -53,6 +53,9 @@ import java.util.UUID;
 
 import edu.umd.cs.findbugs.annotations.NonNull;
 
+/**
+ * This is a class containing methods that walk through a catalog and flatten it, removing groups and promoting nested controls
+ */
 public class FlatteningStructuringVisitor
     extends AbstractCatalogEntityVisitor<IIndexer, Void> {
   private static final FlatteningStructuringVisitor SINGLETON = new FlatteningStructuringVisitor();
