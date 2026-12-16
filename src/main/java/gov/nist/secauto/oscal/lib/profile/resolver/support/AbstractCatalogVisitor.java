@@ -46,6 +46,15 @@ public abstract class AbstractCatalogVisitor<T, R> implements ICatalogVisitor<T,
 
   protected abstract R aggregateResults(R first, R second, T state);
 
+  /**
+   * Visit the child groups and controls (in that order) of a given catalog.
+   * 
+   * @param catalogDocument
+   * 	the catalog being visited
+   * @param state
+   * 	the current visitor state
+   * @return a meaningful result of the given type
+   */
   protected R visitCatalog(@NonNull IDocumentNodeItem catalogDocument, T state) {
     return visitGroupContainer(catalogDocument.getRootAssemblyNodeItem(), newDefaultResult(state), state);
   }

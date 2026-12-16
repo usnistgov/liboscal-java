@@ -219,6 +219,17 @@ public class ProfileResolver {
     return resolve(profileOrCatalog, new Stack<>());
   }
 
+  /**
+   * Return the passed item as a catalog, through resolution if it is a profile
+   * 
+   * @param profileOrCatalog
+   * 	if this is a profile, resolve it. if it is a catalog, return it.
+   * @param importHistory
+   * 	import stack for cycle detection
+   * @return a catalog produced from the input
+   * @throws IOException
+   * @throws ProfileResolutionException
+   */
   @NonNull
   protected IDocumentNodeItem resolve(@NonNull IDocumentNodeItem profileOrCatalog,
       @NonNull Stack<URI> importHistory)
@@ -277,6 +288,19 @@ public class ProfileResolver {
     resolvedCatalog.setMetadata(resolvedMetadata);
   }
 
+  /**
+   * Move all imported items into the resolved catalog
+   * 
+   * @param resolvedCatalog
+   * 			the catalog into which imported items should be placed
+   * @param profileDocument
+   * 			the profile whose imports we are resolving
+   * @param importHistory
+   * 			the import stack for cycle detection
+   * @return an {@link IIndexer} that keeps track of all imported controls, groups, parts, params, etc.
+   * @throws IOException
+   * @throws ProfileResolutionException
+   */
   @NonNull
   private IIndexer resolveImports(
       @NonNull Catalog resolvedCatalog,
@@ -305,6 +329,21 @@ public class ProfileResolver {
     return retval;
   }
 
+  /**
+   * Move imported items into a catalog and produce an indexer to point at them
+   * 
+   * @param profileImportItem
+   * 	the specific import item we are handling
+   * @param profileDocument
+   * 	the profile the above import item exists in
+   * @param importHistory
+   * 	the import stack for cycle detection
+   * @param resolvedCatalog
+   * 	the catalog found items should be placed in
+   * @return an {@link IIndexer} tracking all imported items
+   * @throws IOException
+   * @throws ProfileResolutionException
+   */
   @NonNull
   protected IIndexer resolveImport(
       @NonNull IRequiredValueModelNodeItem profileImportItem,
@@ -437,6 +476,17 @@ public class ProfileResolver {
     return retval;
   }
 
+  /**
+   * Alter the catalog in accordance with the merge section of the profile. As of now,
+   * this method only permits as-is and flat groupings.
+   * 
+   * @param resolvedCatalog
+   * 	the catalog to be acted on
+   * @param profileDocument
+   * 	the profile containing the merge directive
+   * @param importIndex
+   * 	the indexer tracking included items
+   */
   protected void handleMerge(@NonNull Catalog resolvedCatalog, @NonNull IDocumentNodeItem profileDocument,
       @NonNull IIndexer importIndex) {
     // handle combine
@@ -456,6 +506,16 @@ public class ProfileResolver {
 
   }
 
+  /**
+   * remove groups from the catalog, flattening it.
+   * 
+   * @param resolvedCatalog
+   * 	the catalog to have its groups removed
+   * @param profileDocument
+   * 	the profile that generated the passed-in catalog
+   * @param importIndex
+   * 	the indexer keeping track of all included controls etc.
+   */
   protected void structureFlat(@NonNull Catalog resolvedCatalog, @NonNull IDocumentNodeItem profileDocument,
       @NonNull IIndexer importIndex) {
     if (LOGGER.isDebugEnabled()) {

@@ -100,6 +100,16 @@ public class Import {
     return new BasicIndexer();
   }
 
+  /**
+   * resolve the import, moving selected items into resolvedCatalog and returning the indexer of included items.
+   * 
+   * @param importedCatalogDocument
+   * 	the catalog produced from the document the profile points at
+   * @param resolvedCatalog
+   * 	the catalog that should be written to with selected items
+   * @return the indexer of included items
+   * @throws ProfileResolutionException
+   */
   @NonNull
   public IIndexer resolve(@NonNull IDocumentNodeItem importedCatalogDocument, @NonNull Catalog resolvedCatalog)
       throws ProfileResolutionException {
