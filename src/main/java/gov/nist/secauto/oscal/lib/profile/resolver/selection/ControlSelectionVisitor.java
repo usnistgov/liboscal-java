@@ -106,7 +106,7 @@ public class ControlSelectionVisitor
 
   @Override
   public Boolean visitCatalog(IDocumentNodeItem catalogDocument, IControlSelectionState state) {
-    getIndexer(state).setSelectionStatus(catalogDocument, SelectionStatus.SELECTED);
+    getIndexer(state).setSelectionStatus(catalogDocument.getRootAssemblyNodeItem(), SelectionStatus.SELECTED);
     return super.visitCatalog(catalogDocument, state);
   }
 

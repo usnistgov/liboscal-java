@@ -304,4 +304,15 @@ class ProfileResolutionTests {
     assertEquals(1, countA, "Control a1 should appear only once in resolved profile");
     assertEquals(1, countB, "Control b1 should appear only once in resolved profile");
   }
+  
+  @Test
+  void testIssue371() throws IOException, ProfileResolutionException, URISyntaxException, SaxonApiException {
+	// Import profile
+	Path profilePath = Paths.get(JUNIT_TEST_PATH, "content/issue371-null-error-profile.xml");
+    assert profilePath != null;
+
+    // Resolve the profile
+    Catalog producedCatalog = resolveProfile(profilePath);
+    assertNotNull(producedCatalog);
+  }
 }
