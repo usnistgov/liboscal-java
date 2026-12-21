@@ -179,16 +179,18 @@ public interface IControlFilter {
     @Override
     public Pair<Boolean, Boolean> match(@NonNull IControl control, boolean defaultMatch) {
       @NonNull Pair<Boolean, Boolean> result = getInclusionFilter().apply(control);
-      boolean left = ObjectUtils.notNull(result.getLeft());
-      if (left) {
+      if (!ObjectUtils.notNull(result.getLeft())) {
+        // not included directly, use the default (e.g., a parent included with its child controls)
+        result = defaultMatch ? IControlSelectionFilter.MATCH : IControlSelectionFilter.NON_MATCH;
+      }
+
+      if (ObjectUtils.notNull(result.getLeft())) {
         // this is a positive include match. Is it excluded?
         Pair<Boolean, Boolean> excluded = getExclusionFilter().apply(control);
         if (ObjectUtils.notNull(excluded.getLeft())) {
           // the effective result is a non-match
           result = IControlSelectionFilter.NON_MATCH;
         }
-      } else {
-        result = defaultMatch ? IControlSelectionFilter.MATCH : IControlSelectionFilter.NON_MATCH;
       }
       return result;
     }

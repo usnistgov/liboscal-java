@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="5a0e4b1f-2c8d-4e6a-9b3f-7d1c0e8a4f62">
+    <metadata>
+        <title>Issue 407 Catalog</title>
+        <last-modified>2026-12-07T00:00:00Z</last-modified>
+        <version>1.0.0</version>
+        <oscal-version>1.2.2</oscal-version>
+    </metadata>
+    <group id="g1">
+        <title>Group 1</title>
+        <control id="c1">
+            <title>Control C1</title>
+            <part id="c1-stmt" name="statement">
+                <p>C1 statement.</p>
+            </part>
+            <control id="c1.a">
+                <title>Control C1-A</title>
+                <part id="c1.a-stmt" name="statement">
+                    <p>C1 A statement.</p>
+                </part>
+            </control>
+            <control id="c1.b">
+                <title>Control C1-B</title>
+                <part id="c1.b-stmt" name="statement">
+                    <p>C1 B statement.</p>
+                </part>
+            </control>
+        </control>
+        <control id="c2">
+            <title>Control C2</title>
+            <part id="c2-stmt" name="statement">
+                <p>C2 statement.</p>
+            </part>
+            <control id="c2.a">
+                <title>Control C2-A</title>
+                <part id="c2.a-stmt" name="statement">
+                    <p>C2 A statement.</p>
+                </part>
+                <control id="c2.a-1">
+                    <title>Control C2-A-1</title>
+                    <part id="c2.a-1-stmt" name="statement">
+                        <p>C2 A-1 statement.</p>
+                    </part>
+                </control>
+            </control>
+        </control>
+        <control id="c3">
+            <title>Control C3</title>
+            <part id="c3-stmt" name="statement">
+                <p>C3 statement.</p>
+            </part>
+        </control>
+    </group>
+</catalog>
